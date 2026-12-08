@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><title>Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</title>
 <style>
-:root{color-scheme:light;--ink:#20241e;--paper:#f7f5ef;--line:#c9c9bc;--muted:#5f6259;--accent:#a93822;--section-space:clamp(35px,4.5vw,66px);--content-gap:clamp(17px,2vw,26px);--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a98ce;outline-offset:4px}img{display:block;max-width:100%}figure,h1,h2,h3,p{margin:0}a{text-decoration:none}.wrap{width:min(1200px,calc(100% - clamp(40px,11vw,176px)));margin:auto}.top{display:flex;align-items:center;gap:35px;min-height:70px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:21px;letter-spacing:-1.1px}.mark{width:26px;height:23px;display:inline-block;position:relative}.mark:before,.mark:after{content:"";position:absolute;border:2px solid currentColor;border-radius:2px;width:16px;height:12px;transform:skewY(-10deg)}.mark:before{top:2px;left:1px}.mark:after{bottom:1px;right:0;background:var(--paper)}.top nav{display:flex;gap:clamp(14px,2vw,29px);margin-left:auto;font-size:13px;color:#53584d}.top nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.top nav a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}.pdf{padding:8px 13px;border:1px solid #7c8074;border-radius:4px;font-size:12px;font-weight:600}.cover{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,4vw,74px);align-items:center;padding:clamp(52px,5.6vw,95px) 0 clamp(40px,4.2vw,68px)}.overline,.micro{font:600 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}.overline{color:var(--accent);display:flex;gap:10px;align-items:center}.overline:before{content:"";width:29px;height:2px;background:var(--accent)}.cover h1{font:500 clamp(65px,7.4vw,118px)/1 var(--serif);letter-spacing:-.08em;margin:18px 0 12px}.cover h1 i{font-weight:400}.lead h2{font-size:clamp(22px,2.2vw,35px);font-weight:600;letter-spacing:.015em}.lead p{font-size:15px;color:#575d52;line-height:1.9;max-width:35em;margin:19px 0 27px;text-wrap:pretty}.cta{display:inline-flex;align-items:center;gap:24px;padding:12px 18px;border-radius:4px;font-size:14px;background:var(--ink);color:white}.cta:hover{background:#3c4238}.textlink{font-size:13px}.actions{display:flex;align-items:center;gap:22px}.viewer{background:#20241f;color:#fff;border:1px solid #282d25;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px #312a1515}.viewbar,.viewfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 13px}.viewbar,.viewfoot .micro{color:#d5d5c9;font:10px/1.4 var(--mono);letter-spacing:.075em}.viewbar .lamp{display:inline-block;background:#ee795d;border-radius:50%;width:6px;height:6px;margin-right:6px}.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#343930}.frame>img,.frame>video{width:100%;height:100%;object-fit:cover}.frame .stamp{position:absolute;left:11px;top:11px;background:#1b211bda;color:#fff;padding:4px 7px;font:10px var(--mono);border-radius:2px}.inset{position:absolute;bottom:10px;right:10px;width:clamp(42px,10%,74px);border:2px solid #f7f5ef;border-radius:3px;background:var(--paper);box-shadow:0 2px 10px #0003}.inset img{width:100%;aspect-ratio:3/4;object-fit:cover}.inset span{display:block;color:var(--ink);text-align:center;font:600 9px/1.65 var(--mono)}.timebtns{display:flex;gap:5px}.timebtns button,.clipbtn{color:#e3e3d8;border:1px solid #53594f;border-radius:3px;background:transparent;padding:3px 8px;font:11px/1.4 var(--mono)}.timebtns button[aria-pressed=true],.clipbtn[aria-pressed=true]{background:#e5e6dc;color:#20241f}.selectors{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}.selectors>span{margin-right:6px;color:var(--muted);font-size:12px}.selectors button,.switch button{border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);padding:5px 12px;font-size:12px}.selectors button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.section{padding-block:var(--section-space);border-bottom:1px solid var(--line)}.section h2{font-size:clamp(28px,3.2vw,46px);font-weight:620;letter-spacing:-.045em;line-height:1.15;margin:0 0 14px}.section .intro{color:var(--muted);line-height:1.65;font-size:15px}.method-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start;margin-top:30px}.steps details{border-top:1px solid var(--line)}.steps details:last-child{border-bottom:1px solid var(--line)}.steps summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}.steps summary::-webkit-details-marker{display:none}.steps summary::after{content:"+";color:var(--accent)}.steps details[open]>summary::after{content:"−"}.steps details p{font-size:14px;color:var(--muted);line-height:1.85;padding:0 4px 18px}.plates img{width:100%;max-height:390px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}.plates figcaption{font-size:12px;color:var(--muted);line-height:1.65;margin:9px 0}.plate-links{display:flex;gap:18px;flex-wrap:wrap}.plate-links a{font-size:13px;text-decoration:underline;text-underline-offset:3px}.results{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(22px,5vw,80px);margin-top:25px}.results h3{font-size:18px;letter-spacing:-.02em}.switch{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bars{display:grid;gap:12px;margin-top:20px}.barrow{display:grid;grid-template-columns:120px 1fr 45px;gap:12px;align-items:center;font-size:12px}.barrow b{font:12px var(--mono);text-align:right}.track{height:9px;background:#e5e4db}.track i{height:100%;display:block;background:#8b9485}.barrow.ours{font-weight:700;color:var(--accent)}.ours .track i{background:var(--accent)}.study{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,45px)}.study strong{display:block;font:italic 500 clamp(48px,5vw,80px)/1.3 var(--serif);color:var(--accent);letter-spacing:-.06em}.study p,.notes{font-size:13px;line-height:1.8;color:var(--muted)}.notes{margin-top:18px}.report-end{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:33px 0}.report-end h3{font:italic 29px var(--serif)}.report-end p{font-size:12px;color:var(--muted);margin-top:5px}[hidden]{display:none!important}
-@media(max-width:850px){.cover{gap:23px;grid-template-columns:.85fr 1.15fr}.cover h1{font-size:clamp(55px,7.8vw,75px)}.method-grid{grid-template-columns:1fr 1fr}.top{gap:20px}.lead p{font-size:14px}.actions{gap:12px}}
+:root{color-scheme:light;--ink:#20241e;--paper:#f7f5ef;--line:#c9c9bc;--muted:#5f6259;--accent:#a93822;--section-space:clamp(35px,4.5vw,66px);--content-gap:clamp(17px,2vw,26px);--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a98ce;outline-offset:4px}img{display:block;max-width:100%}figure,h1,h2,h3,p{margin:0}a{text-decoration:none}.wrap{width:min(1200px,calc(100% - clamp(40px,11vw,176px)));margin:auto}.textlink:hover{text-decoration:underline;text-underline-offset:4px}.pdf{padding:8px 13px;border:1px solid #7c8074;border-radius:4px;font-size:12px;font-weight:600}.cover{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,4vw,74px);align-items:center;padding:clamp(52px,5.6vw,95px) 0 clamp(40px,4.2vw,68px)}.overline,.micro{font:600 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}.overline{color:var(--accent);display:flex;gap:10px;align-items:center}.overline:before{content:"";width:29px;height:2px;background:var(--accent)}.cover h1{font:500 clamp(65px,7.4vw,118px)/1 var(--serif);letter-spacing:-.08em;margin:18px 0 12px}.cover h1 i{font-weight:400}.lead h2{font-size:clamp(22px,2.2vw,35px);font-weight:600;letter-spacing:.015em}.lead p{font-size:15px;color:#575d52;line-height:1.9;max-width:35em;margin:19px 0 27px;text-wrap:pretty}.cta{display:inline-flex;align-items:center;gap:24px;padding:12px 18px;border-radius:4px;font-size:14px;background:var(--ink);color:white}.cta:hover{background:#3c4238}.textlink{font-size:13px}.actions{display:flex;align-items:center;gap:22px}.viewer{background:#20241f;color:#fff;border:1px solid #282d25;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px #312a1515}.viewbar,.viewfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 13px}.viewbar,.viewfoot .micro{color:#d5d5c9;font:10px/1.4 var(--mono);letter-spacing:.075em}.viewbar .lamp{display:inline-block;background:#ee795d;border-radius:50%;width:6px;height:6px;margin-right:6px}.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#343930}.frame>img,.frame>video{width:100%;height:100%;object-fit:cover}.frame .stamp{position:absolute;left:11px;top:11px;background:#1b211bda;color:#fff;padding:4px 7px;font:10px var(--mono);border-radius:2px}.inset{position:absolute;bottom:10px;right:10px;width:clamp(42px,10%,74px);border:2px solid #f7f5ef;border-radius:3px;background:var(--paper);box-shadow:0 2px 10px #0003}.inset img{width:100%;aspect-ratio:3/4;object-fit:cover}.inset span{display:block;color:var(--ink);text-align:center;font:600 9px/1.65 var(--mono)}.timebtns{display:flex;gap:5px}.timebtns button,.clipbtn{color:#e3e3d8;border:1px solid #53594f;border-radius:3px;background:transparent;padding:3px 8px;font:11px/1.4 var(--mono)}.timebtns button[aria-pressed=true],.clipbtn[aria-pressed=true]{background:#e5e6dc;color:#20241f}.selectors{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}.selectors>span{margin-right:6px;color:var(--muted);font-size:12px}.selectors button,.switch button{border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);padding:5px 12px;font-size:12px}.selectors button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.section{padding-block:var(--section-space);border-bottom:1px solid var(--line)}.section h2{font-size:clamp(28px,3.2vw,46px);font-weight:620;letter-spacing:-.045em;line-height:1.15;margin:0 0 14px}.section .intro{color:var(--muted);line-height:1.65;font-size:15px}.method-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start;margin-top:30px}.steps details{border-top:1px solid var(--line)}.steps details:last-child{border-bottom:1px solid var(--line)}.steps summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}.steps summary::-webkit-details-marker{display:none}.steps summary::after{content:"+";color:var(--accent)}.steps details[open]>summary::after{content:"−"}.steps details p{font-size:14px;color:var(--muted);line-height:1.85;padding:0 4px 18px}.plates img{width:100%;max-height:390px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}.plates figcaption{font-size:12px;color:var(--muted);line-height:1.65;margin:9px 0}.plate-links{display:flex;gap:18px;flex-wrap:wrap}.plate-links a{font-size:13px;text-decoration:underline;text-underline-offset:3px}.results{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(22px,5vw,80px);margin-top:25px}.results h3{font-size:18px;letter-spacing:-.02em}.switch{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bars{display:grid;gap:12px;margin-top:20px}.barrow{display:grid;grid-template-columns:120px 1fr 45px;gap:12px;align-items:center;font-size:12px}.barrow b{font:12px var(--mono);text-align:right}.track{height:9px;background:#e5e4db}.track i{height:100%;display:block;background:#8b9485}.barrow.ours{font-weight:700;color:var(--accent)}.ours .track i{background:var(--accent)}.study{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,45px)}.study strong{display:block;font:italic 500 clamp(48px,5vw,80px)/1.3 var(--serif);color:var(--accent);letter-spacing:-.06em}.study p,.notes{font-size:13px;line-height:1.8;color:var(--muted)}.notes{margin-top:18px}.report-end{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:33px 0}.report-end h3{font:italic 29px var(--serif)}.report-end p{font-size:12px;color:var(--muted);margin-top:5px}[hidden]{display:none!important}
+@media(max-width:850px){.cover{gap:23px;grid-template-columns:.85fr 1.15fr}.cover h1{font-size:clamp(55px,7.8vw,75px)}.method-grid{grid-template-columns:1fr 1fr}.lead p{font-size:14px}.actions{gap:12px}}
 @media(max-width:690px){.wrap{width:calc(100% - 36px)}.cover{grid-template-columns:1fr;gap:27px;padding:34px 0 28px}.cover h1{font-size:clamp(68px,16vw,95px);margin:12px 0 7px}.lead p{margin:10px 0 17px;max-width:36em}.results,.method-grid{grid-template-columns:1fr}.study{border:0;border-top:1px solid var(--line);padding:20px 0 0}.barrow{grid-template-columns:112px 1fr 42px;gap:8px}.report-end h3{font-size:23px}.report-end .pdf{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><style>
@@ -43,48 +43,85 @@
 @media(max-width:690px){.lrc-intro{min-height:max(100svh,568px);padding:66px 0 90px}.lrc-body{width:100%}.paper-authors{max-width:30em}.lrc-buttons{gap:6px}.lrc-buttons a{font-size:12px}.res-icon{padding:.62em .45em}.lrc-buttons a>span:last-child{padding:0 .62em}.lrc-bottom{bottom:52px}.frame .inset span{font-size:8px}.viewfoot{flex-wrap:wrap}.selectors{row-gap:7px}}
 @media(max-width:650px){.lrc-intro{grid-template-columns:minmax(0,1fr)}.paper-name{font-size:clamp(36px,11vw,69px);white-space:nowrap}.lrc-buttons{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center}.lrc-buttons a>span:last-child{flex:1}.paper-authors{max-width:34em}}
 </style><style>
-.rv-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+.project-introduction video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 74svh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #101721;
+  border-radius: 10px;
 }
-.rv-key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: clamp(12px,1.3vw,15px); font-weight: 630; }
-.rv-key strong { color: var(--accent); }
-.rv-key-separator { color: #77786d; font-weight: 400; }
-.rv-arrows { display: flex; flex-shrink: 0; gap: 6px; }
-.rv-arrows button { display: grid; place-items: center; width: 38px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: transparent; font-size: 19px; line-height: 1; }
-.rv-arrows button:hover:not(:disabled) { background: #eae7dc; }
-.rv-arrows button:disabled { opacity: .35; cursor: default; }
-.rv-track {
+.scene-group + .scene-group { margin-top: clamp(36px,5vw,66px); }
+.scene-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 18px; margin-bottom: 8px; }
+.scene-head h2 { margin-bottom: 0; font-size: clamp(22px, 2.25vw, 30px); }
+.scene-key { margin: 0; color: var(--muted); font-size: clamp(12px,1.2vw,14px); font-weight: 600; }
+.scene-key strong { color: var(--accent); }
+.scene-carousel { --scene-gap: 10px; --scene-aspect: 6 / 5; }
+.scene-row { display: grid; align-items: center; grid-template-columns: 36px minmax(0,1fr) 36px; gap: var(--scene-gap); }
+.scene-track {
   position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
-  gap: clamp(8px,1.2vw,15px);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #aca89b #f1efe7;
-}
-.rv-track:focus-visible { outline: 2px solid #4a98ce; outline-offset: 3px; }
-.rv-card {
-  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
   min-width: 0;
+
+  aspect-ratio: var(--scene-aspect);
+  height: var(--scene-player-height, auto);
+  max-height: min(68svh, 640px);
+  gap: var(--scene-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.scene-track::-webkit-scrollbar { display: none; }
+.scene-track:focus-visible { outline: 2px solid #4a98ce; outline-offset: 3px; }
+.scene-card {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
   margin: 0;
   overflow: hidden;
-  border-radius: 8px;
-  background: #20241e;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
-.rv-card::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; transform: translateX(-50%); background: #e9e6db9e; pointer-events: none; }
-.rv-pair { display: block; width: 100%; height: auto; aspect-ratio: 16 / 5; }
-@media(max-width: 690px) {
-  .rv-header { margin-bottom: 9px; }
-  .rv-card { border-radius: 5px; }
+.scene-card video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--scene-player-height, min(68svh, 640px));
+  border-radius: clamp(6px, .9vw, 12px);
+}
+.scene-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+.scene-arrow::before { content: ""; width: 9px; height: 9px; border-block-start: 2px solid currentColor; border-inline-end: 2px solid currentColor; transform: translateX(-1px) rotate(45deg); }
+.scene-arrow[data-step="-1"]::before { transform: translateX(1px) rotate(-135deg); }
+.scene-arrow:hover:not(:disabled) { background: var(--accent); }
+.scene-arrow:disabled { opacity: .3; cursor: default; }
+.scene-dots { display: flex; justify-content: center; margin-top: 8px; }
+.scene-dots button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #b8b8ae; }
+.scene-dots button::before { content: ""; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+.scene-dots button[aria-current="true"] { color: var(--ink); }
+@media(max-width: 560px) {
+  .scene-carousel { --scene-gap: 7px; }
+  .scene-row { grid-template-columns: 30px minmax(0,1fr) 30px; }
+  .scene-arrow { width: 30px; height: 30px; }
+  .scene-arrow::before { width: 8px; height: 8px; }
 }
 .dataset-figure{margin:var(--content-gap) 0 0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff;padding:clamp(6px,1.25vw,18px)}
 .dataset-figure img{display:block;width:100%;height:auto}
@@ -114,15 +151,6 @@
 @media(max-width:690px){.benchmark-table :is(thead th:first-child,th[scope="row"]){min-width:132px;padding-left:10px;font-size:12px}}
 @media(max-width:600px){.case-media{grid-template-columns:.85fr 1fr 1fr}.case-screen .pending{font-size:9px}.case-screen{border-radius:2px}.demo-case{padding:15px 0 22px}.case-transport{gap:7px}.case-transport button{min-width:70px}.case-media figcaption{font-size:10px}.case-transport output{font-size:10px}}
 
-@media(max-width:960px){
-  html{scroll-padding-top:112px}
-  .top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(52px,auto) 44px;gap:0;background:var(--paper)}
-  .top .brand{grid-area:1 / 1;min-width:0}
-  .top .pdf{grid-area:1 / 2;white-space:nowrap}
-  .top nav{grid-area:2 / 1 / 3 / -1;margin-left:0;gap:4px;border-top:1px solid var(--line);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
-  .top nav a{flex:1 0 auto;justify-content:center;min-height:0;padding:0 3px;font-size:12px}
-  .top nav a:focus-visible{outline-offset:-3px}
-}
 .citation-panel{position:relative;border:1px solid var(--line);border-radius:8px;background:#fcfbf7}
 .citation-panel pre{margin:0;padding:0 clamp(12px,1.7vw,24px) 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);color:var(--ink)}
 .citation-panel code{font:inherit}
@@ -217,46 +245,94 @@ if (!introEntryHash || introEntryHash === "#intro") {
   <div class="lrc-title-mask" aria-hidden="true">
     <span class="paper-name">Loxi-Edit</span>
   </div>
-  <a class="lrc-skip" href="#overview">Skip to demo ↓</a>
+  <a class="lrc-skip" href="#introduction">Skip to introduction ↓</a>
   <button type="button" class="lrc-scroll-hint">Scroll to reveal <span aria-hidden="true">↓</span></button>
   <div class="lrc-body"><h1 class="paper-title"><span class="paper-name">Loxi-Edit<span class="sr-punctuation">: </span></span><span class="paper-subtitle">Real-Time Reference-Guided Character Replacement for Live Video Streams</span></h1>
     <p class="paper-authors"><span>Dingcheng Zhen<sup>*</sup></span><span>Qian Qiao<sup>*</sup></span><span>Bo Hu<sup>*</sup></span><span>Tan Yu<sup>*</sup></span><span>Xinsheng Wang<sup>†</sup></span></p>
     <p class="paper-roles"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></p>
     <p class="paper-affiliation">Loxinity<span>China</span></p>
-    <div class="lrc-buttons" aria-label="Project resources"><a href="技术报告.pdf" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>Technical Report</span></a><a href="https://github.com/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span>Code</span></a><a href="https://huggingface.co/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9"/></svg></span><span>Model</span></a><a href="#overview"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="m10 8 5 3.5-5 3.5z M8 22h8"/></svg></span><span>Demo</span></a></div>
+    <div class="lrc-buttons" aria-label="Project resources"><a href="技术报告.pdf" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>Technical Report</span></a><a href="https://github.com/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span>Code</span></a><a href="https://huggingface.co/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9"/></svg></span><span>Model</span></a></div>
   </div>
   <div class="lrc-controls"><button type="button" data-intro-pause>Pause background</button><button type="button" data-intro-replay>Replay intro</button></div>
 </section>
 </div>
-<header class="top wrap"><a class="brand" href="#intro"><i class="mark" aria-hidden="true"></i>Loxi-Edit</a><nav aria-label="Page sections"><a href="#overview">Demo</a><a href="#method">Method</a><a href="#dataset">Dataset</a><a href="#comparisons">Comparisons</a><a href="#results">Benchmark</a><a href="#citation">Citation</a></nav><a class="pdf" href="技术报告.pdf" target="_blank" rel="noopener">Paper PDF ↗</a></header>
-<main><section id="overview" class="section wrap rv-showcase" aria-label="Video examples">
-  <div class="rv-header">
-    <p class="rv-key">Source Video <span class="rv-key-separator" aria-hidden="true">→</span> <strong>Edited Video</strong></p>
-    <div class="rv-arrows" hidden>
-      <button type="button" data-rv-step="-1" aria-controls="demo-cases" aria-label="Previous example" disabled>←</button>
-      <button type="button" data-rv-step="1" aria-controls="demo-cases" aria-label="Next example">→</button>
+<main>
+<section id="introduction" class="section wrap project-introduction" aria-labelledby="introduction-title">
+  <h2 id="introduction-title">Introduction</h2>
+  <video src="introduce.mp4" poster="introduce.jpg" width="1280" height="720" preload="metadata" controls playsinline aria-label="Loxi-Edit introduction"></video>
+</section>
+<section id="overview" class="section wrap" aria-label="Video examples">
+  <section id="talking" class="scene-group" aria-labelledby="talking-title">
+    <div class="scene-head">
+      <h2 id="talking-title">Talking Scenes</h2>
+      <p class="scene-key">Source Video <span aria-hidden="true">→</span> <strong>Edited Video</strong></p>
     </div>
-  </div>
-  <div id="demo-cases" class="rv-track" role="region" aria-label="Swipe or use arrow keys to browse video examples" tabindex="0">
-    <figure class="rv-card" aria-label="Example 1 of 4">
-      <video class="rv-pair" src="assets/cases/case-01/pair.mp4" poster="assets/cases/case-01/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right"></video>
-    </figure>
-    <figure class="rv-card" aria-label="Example 2 of 4">
-      <video class="rv-pair" src="assets/cases/case-02/pair.mp4" poster="assets/cases/case-02/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right"></video>
-    </figure>
-    <figure class="rv-card" aria-label="Example 3 of 4">
-      <video class="rv-pair" poster="assets/cases/case-01/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right">
-        <source src="assets/cases/case-03/pair.mp4" type="video/mp4">
-        <source src="assets/cases/case-01/pair.mp4" type="video/mp4">
-      </video>
-    </figure>
-    <figure class="rv-card" aria-label="Example 4 of 4">
-      <video class="rv-pair" poster="assets/cases/case-02/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right">
-        <source src="assets/cases/case-04/pair.mp4" type="video/mp4">
-        <source src="assets/cases/case-02/pair.mp4" type="video/mp4">
-      </video>
-    </figure>
-  </div>
+    <div class="scene-carousel">
+      <div class="scene-row">
+        <button type="button" class="scene-arrow" data-step="-1" aria-controls="talking-cases" aria-label="Previous talking examples" hidden></button>
+        <div id="talking-cases" class="scene-track" role="region" aria-labelledby="talking-title" tabindex="0">
+          <figure class="scene-card">
+            <video src="assets/cases/talking/01.mp4" poster="assets/cases/talking/01.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/02.mp4" poster="assets/cases/talking/02.jpg" width="1280" height="400" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/03.mp4" poster="assets/cases/talking/03.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/04.mp4" poster="assets/cases/talking/04.jpg" width="1280" height="400" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/05.mp4" poster="assets/cases/talking/05.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/06.mp4" poster="assets/cases/talking/06.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+        </div>
+        <button type="button" class="scene-arrow" data-step="1" aria-controls="talking-cases" aria-label="Next talking examples" hidden></button>
+      </div>
+      <div class="scene-dots" role="group" aria-label="Talking carousel navigation" hidden></div>
+    </div>
+  </section>
+  <section id="dance" class="scene-group" aria-labelledby="dance-title">
+    <div class="scene-head">
+      <h2 id="dance-title">Dance Scenes</h2>
+    </div>
+    <div class="scene-carousel">
+      <div class="scene-row">
+        <button type="button" class="scene-arrow" data-step="-1" aria-controls="dance-cases" aria-label="Previous dance examples" hidden></button>
+        <div id="dance-cases" class="scene-track" role="region" aria-labelledby="dance-title" tabindex="0">
+          <figure class="scene-card">
+            <video src="assets/cases/dance/01.mp4" poster="assets/cases/dance/01.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/02.mp4" poster="assets/cases/dance/02.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/03.mp4" poster="assets/cases/dance/03.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/04.mp4" poster="assets/cases/dance/04.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/05.mp4" poster="assets/cases/dance/05.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/06.mp4" poster="assets/cases/dance/06.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/07.mp4" poster="assets/cases/dance/07.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/dance/08.mp4" poster="assets/cases/dance/08.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+        </div>
+        <button type="button" class="scene-arrow" data-step="1" aria-controls="dance-cases" aria-label="Next dance examples" hidden></button>
+      </div>
+      <div class="scene-dots" role="group" aria-label="Dance carousel navigation" hidden></div>
+    </div>
+  </section>
 </section>
 <section id="method" class="section wrap" aria-labelledby="method-title">
   <style>
@@ -744,70 +820,86 @@ if (!introEntryHash || introEntryHash === "#intro") {
 </section>
 </main><footer class="wrap report-end"><div><h3>Loxi-Edit</h3><p>Real-Time Reference-Guided Character Replacement for Live Video Streams</p></div><a class="pdf" href="技术报告.pdf" target="_blank">Read the full report ↗</a></footer><script>
 (() => {
-  const section = document.getElementById('overview');
-  const track = section.querySelector('.rv-track');
-  const cards = Array.from(track.querySelectorAll('.rv-card'));
-  const buttons = Array.from(section.querySelectorAll('[data-rv-step]'));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-
-  function activeIndex() {
-    return cards.reduce((best, card, index) => (
-      Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.scrollLeft) ? index : best
-    ), 0);
-  }
-
-  function updateButtons() {
-    const index = activeIndex();
-    buttons[0].disabled = index === 0;
-    buttons[1].disabled = index === cards.length - 1;
-  }
-
-  function move(step) {
-    const index = Math.max(0, Math.min(cards.length - 1, activeIndex() + step));
-    track.scrollTo({left: cards[index].offsetLeft, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-
-  for (const button of buttons) {
-    button.addEventListener('click', () => move(Number(button.dataset.rvStep)));
-  }
-  track.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    move(event.key === 'ArrowLeft' ? -1 : 1);
-  });
-  track.addEventListener('scroll', updateButtons, {passive: true});
-  section.querySelector('.rv-arrows').hidden = false;
-  updateButtons();
-
-  const previews = track.querySelectorAll('.rv-pair');
-  function syncPlayback() {
-    for (const video of previews) {
-      if (visible.has(video) && !document.hidden) {
-        if (video.paused) video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    }
-  }
-  const observer = new IntersectionObserver(entries => {
+  const previews = document.querySelectorAll('.scene-track video');
+  const playbackObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= .5) visible.add(entry.target);
-      else visible.delete(entry.target);
+      const video = entry.target;
+      const expanded = document.fullscreenElement === video || video.webkitDisplayingFullscreen || document.pictureInPictureElement === video;
+      if (!entry.isIntersecting && !expanded) video.pause();
     }
-    syncPlayback();
-  }, {threshold: .5});
-
+  });
   for (const video of previews) {
-    const replacement = video.querySelector('source');
-    if (replacement) {
-      video.addEventListener('loadedmetadata', () => {
-        if (video.currentSrc === replacement.src) video.removeAttribute('poster');
-      });
-    }
-    observer.observe(video);
+    playbackObserver.observe(video);
+    video.addEventListener('play', () => {
+      previews.forEach(other => { if (other !== video) other.pause(); });
+    });
   }
-  document.addEventListener('visibilitychange', syncPlayback);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) previews.forEach(video => video.pause());
+  });
+
+  for (const carousel of document.querySelectorAll('.scene-carousel')) {
+    const track = carousel.querySelector('.scene-track');
+    const cards = Array.from(track.children);
+    const videos = cards.map(card => card.querySelector('video'));
+    const dots = carousel.querySelector('.scene-dots');
+    const previous = carousel.querySelector('[data-step="-1"]');
+    const next = carousel.querySelector('[data-step="1"]');
+    let stops = [];
+    let selected = -1;
+
+    function showPosition() {
+      const index = stops.reduce((best, value, i) => (
+        Math.abs(value - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? i : best
+      ), 0);
+      if (selected !== index) {
+        videos[selected]?.pause();
+        selected = index;
+      }
+      const video = videos[selected];
+      const fittedHeight = track.clientWidth * video.height / video.width;
+      track.style.setProperty('--scene-player-height', Math.min(fittedHeight, innerHeight * .68, 640) + 'px');
+      previous.disabled = selected === 0;
+      next.disabled = selected === stops.length - 1;
+      Array.from(dots.children).forEach((dot, index) => dot.setAttribute('aria-current', String(index === selected)));
+    }
+
+    function goTo(index) {
+      const destination = Math.max(0, Math.min(index, stops.length - 1));
+      if (destination !== selected) videos[selected]?.pause();
+      track.scrollTo({left: stops[destination], behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    }
+
+    function measure() {
+      const limit = track.scrollWidth - track.clientWidth;
+      stops = [...new Set(cards.map(card => (limit - card.offsetLeft < 2 ? limit : card.offsetLeft)))];
+      const showControls = stops.length > 1;
+      previous.hidden = next.hidden = dots.hidden = !showControls;
+      if (dots.children.length !== stops.length) {
+        dots.replaceChildren(...stops.map((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-controls', track.id);
+          dot.setAttribute('aria-label', 'Go to slide ' + (index + 1));
+          dot.addEventListener('click', () => goTo(index));
+          return dot;
+        }));
+      }
+      showPosition();
+    }
+
+    previous.addEventListener('click', () => goTo(selected - 1));
+    next.addEventListener('click', () => goTo(selected + 1));
+    track.addEventListener('keydown', event => {
+      if (event.target !== track || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      goTo(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    track.addEventListener('scroll', showPosition, {passive: true});
+    new ResizeObserver(measure).observe(track);
+    measure();
+  }
 })();
 </script>
 <script>
