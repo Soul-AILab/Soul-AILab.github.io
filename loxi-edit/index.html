@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><title>Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</title>
+<style>
+:root{color-scheme:light;--ink:#20241e;--paper:#f7f5ef;--line:#c9c9bc;--muted:#5f6259;--accent:#a93822;--section-space:clamp(35px,4.5vw,66px);--content-gap:clamp(17px,2vw,26px);--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a98ce;outline-offset:4px}img{display:block;max-width:100%}figure,h1,h2,h3,p{margin:0}a{text-decoration:none}.wrap{width:min(1200px,calc(100% - clamp(40px,11vw,176px)));margin:auto}.top{display:flex;align-items:center;gap:35px;min-height:70px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:21px;letter-spacing:-1.1px}.mark{width:26px;height:23px;display:inline-block;position:relative}.mark:before,.mark:after{content:"";position:absolute;border:2px solid currentColor;border-radius:2px;width:16px;height:12px;transform:skewY(-10deg)}.mark:before{top:2px;left:1px}.mark:after{bottom:1px;right:0;background:var(--paper)}.top nav{display:flex;gap:clamp(14px,2vw,29px);margin-left:auto;font-size:13px;color:#53584d}.top nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.top nav a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}.pdf{padding:8px 13px;border:1px solid #7c8074;border-radius:4px;font-size:12px;font-weight:600}.cover{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,4vw,74px);align-items:center;padding:clamp(52px,5.6vw,95px) 0 clamp(40px,4.2vw,68px)}.overline,.micro{font:600 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}.overline{color:var(--accent);display:flex;gap:10px;align-items:center}.overline:before{content:"";width:29px;height:2px;background:var(--accent)}.cover h1{font:500 clamp(65px,7.4vw,118px)/1 var(--serif);letter-spacing:-.08em;margin:18px 0 12px}.cover h1 i{font-weight:400}.lead h2{font-size:clamp(22px,2.2vw,35px);font-weight:600;letter-spacing:.015em}.lead p{font-size:15px;color:#575d52;line-height:1.9;max-width:35em;margin:19px 0 27px;text-wrap:pretty}.cta{display:inline-flex;align-items:center;gap:24px;padding:12px 18px;border-radius:4px;font-size:14px;background:var(--ink);color:white}.cta:hover{background:#3c4238}.textlink{font-size:13px}.actions{display:flex;align-items:center;gap:22px}.viewer{background:#20241f;color:#fff;border:1px solid #282d25;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px #312a1515}.viewbar,.viewfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 13px}.viewbar,.viewfoot .micro{color:#d5d5c9;font:10px/1.4 var(--mono);letter-spacing:.075em}.viewbar .lamp{display:inline-block;background:#ee795d;border-radius:50%;width:6px;height:6px;margin-right:6px}.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#343930}.frame>img,.frame>video{width:100%;height:100%;object-fit:cover}.frame .stamp{position:absolute;left:11px;top:11px;background:#1b211bda;color:#fff;padding:4px 7px;font:10px var(--mono);border-radius:2px}.inset{position:absolute;bottom:10px;right:10px;width:clamp(42px,10%,74px);border:2px solid #f7f5ef;border-radius:3px;background:var(--paper);box-shadow:0 2px 10px #0003}.inset img{width:100%;aspect-ratio:3/4;object-fit:cover}.inset span{display:block;color:var(--ink);text-align:center;font:600 9px/1.65 var(--mono)}.timebtns{display:flex;gap:5px}.timebtns button,.clipbtn{color:#e3e3d8;border:1px solid #53594f;border-radius:3px;background:transparent;padding:3px 8px;font:11px/1.4 var(--mono)}.timebtns button[aria-pressed=true],.clipbtn[aria-pressed=true]{background:#e5e6dc;color:#20241f}.selectors{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}.selectors>span{margin-right:6px;color:var(--muted);font-size:12px}.selectors button,.switch button{border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);padding:5px 12px;font-size:12px}.selectors button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.section{padding-block:var(--section-space);border-bottom:1px solid var(--line)}.section h2{font-size:clamp(28px,3.2vw,46px);font-weight:620;letter-spacing:-.045em;line-height:1.15;margin:0 0 14px}.section .intro{color:var(--muted);line-height:1.65;font-size:15px}.method-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start;margin-top:30px}.steps details{border-top:1px solid var(--line)}.steps details:last-child{border-bottom:1px solid var(--line)}.steps summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600}.steps summary::-webkit-details-marker{display:none}.steps summary::after{content:"+";color:var(--accent)}.steps details[open]>summary::after{content:"−"}.steps details p{font-size:14px;color:var(--muted);line-height:1.85;padding:0 4px 18px}.plates img{width:100%;max-height:390px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}.plates figcaption{font-size:12px;color:var(--muted);line-height:1.65;margin:9px 0}.plate-links{display:flex;gap:18px;flex-wrap:wrap}.plate-links a{font-size:13px;text-decoration:underline;text-underline-offset:3px}.results{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(22px,5vw,80px);margin-top:25px}.results h3{font-size:18px;letter-spacing:-.02em}.switch{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bars{display:grid;gap:12px;margin-top:20px}.barrow{display:grid;grid-template-columns:120px 1fr 45px;gap:12px;align-items:center;font-size:12px}.barrow b{font:12px var(--mono);text-align:right}.track{height:9px;background:#e5e4db}.track i{height:100%;display:block;background:#8b9485}.barrow.ours{font-weight:700;color:var(--accent)}.ours .track i{background:var(--accent)}.study{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,45px)}.study strong{display:block;font:italic 500 clamp(48px,5vw,80px)/1.3 var(--serif);color:var(--accent);letter-spacing:-.06em}.study p,.notes{font-size:13px;line-height:1.8;color:var(--muted)}.notes{margin-top:18px}.report-end{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:33px 0}.report-end h3{font:italic 29px var(--serif)}.report-end p{font-size:12px;color:var(--muted);margin-top:5px}[hidden]{display:none!important}
+@media(max-width:850px){.cover{gap:23px;grid-template-columns:.85fr 1.15fr}.cover h1{font-size:clamp(55px,7.8vw,75px)}.method-grid{grid-template-columns:1fr 1fr}.top{gap:20px}.lead p{font-size:14px}.actions{gap:12px}}
+@media(max-width:690px){.wrap{width:calc(100% - 36px)}.cover{grid-template-columns:1fr;gap:27px;padding:34px 0 28px}.cover h1{font-size:clamp(68px,16vw,95px);margin:12px 0 7px}.lead p{margin:10px 0 17px;max-width:36em}.results,.method-grid{grid-template-columns:1fr}.study{border:0;border-top:1px solid var(--line);padding:20px 0 0}.barrow{grid-template-columns:112px 1fr 42px;gap:8px}.report-end h3{font-size:23px}.report-end .pdf{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>
+.lrc-intro{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:360px;overflow:hidden;display:grid;place-items:center;background:#282824;color:#fff7eb;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;text-align:center}
+.lrc-wall,.lrc-canvas,.lrc-opening,.lrc-shade,.lrc-decoder{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lrc-wall{object-fit:fill;z-index:-6}.lrc-decoder{object-fit:fill;z-index:-5}.lrc-canvas{z-index:-4}.lrc-opening{z-index:-3;object-fit:cover;object-position:center 32%;opacity:1;transition:opacity .7s ease-out,transform 1.15s cubic-bezier(.2,.75,.25,1)}
+.lrc-intro.is-wall .lrc-opening{opacity:0;transform:scale(.92)}
+.lrc-shade{z-index:-2;background:linear-gradient(180deg,#090a0b24,#12120f15 25%,#0d0c0930 76%,#12120f38),#10100e65;transition:opacity .9s;opacity:.35}
+.lrc-intro.is-wall .lrc-shade{opacity:1}
+.lrc-label,.lrc-bottom,.lrc-skip,.lrc-controls{position:absolute}.lrc-label{top:14%;margin:0;padding:0 20px;font:500 clamp(9px,.78vw,13px)/1.65 var(--mono);letter-spacing:.18em;color:#f6ead8}.lrc-body{padding:12px 16px;max-width:100%;text-shadow:0 2px 26px #14100f40}
+.lrc-body h1{font:750 clamp(64px,8.2vw,164px)/.98 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;margin:0 0 .2em;color:#fff5e8}
+.lrc-body h2{font-size:clamp(17px,2vw,36px);letter-spacing:.01em;font-weight:600;line-height:1.4;margin:0;color:#fff5e8}
+.lrc-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:clamp(16px,2.3vw,35px) auto 0}.lrc-buttons a,.lrc-skip,.lrc-controls button{border:1px solid #fff6e58c;background:#1c1c1b38;color:#fff6e8;border-radius:40px;line-height:1.15}
+.lrc-buttons a{font-weight:550;font-size:clamp(13px,1.05vw,20px);padding:11px 16px}.lrc-buttons a:hover,.lrc-skip:hover,.lrc-controls button:hover{background:#fff6e8;color:#282924}
+.lrc-skip{z-index:2;right:clamp(16px,2vw,38px);top:clamp(16px,2vw,32px);font-size:12px;padding:10px 14px}
+.lrc-bottom{bottom:4%;left:18%;right:18%;margin:0;font:10px/1.65 var(--mono);letter-spacing:.13em;color:#fff3df}
+.lrc-controls{bottom:3.4%;left:2%;display:flex;gap:6px}.lrc-controls button{font:11px/1.35 var(--mono);padding:6px 11px}
+@media(max-width:650px){.lrc-buttons{gap:6px}.lrc-buttons a{font-size:12px;padding:10px 11px}.lrc-bottom{bottom:9%;left:5%;right:5%;font-size:9px}.lrc-controls{left:14px;bottom:15px}.lrc-body h1{font-size:clamp(60px,15.6vw,94px)}}
+@media(prefers-reduced-motion:reduce){.lrc-intro *{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lrc-intro{height:auto;min-height:max(100svh,570px);padding:78px 0 88px}
+.lrc-body{width:min(1200px,96%);text-shadow:0 2px 18px #16130f8a}
+.lrc-shade{background:linear-gradient(180deg,#100f102a,#0d0c0d69 40%,#18171566 78%,#0e0d1033),#15131176}
+.lrc-body h1.paper-title{margin:0;font:inherit;letter-spacing:normal}
+.paper-name,.paper-subtitle{display:block;margin-inline:auto;text-wrap:balance}
+.paper-name{font:750 clamp(54px,6.7vw,111px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.067em}
+.sr-punctuation{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper-subtitle{max-width:1050px;margin-top:.72em;font-size:clamp(21px,2.45vw,39px);line-height:1.18;font-weight:610;letter-spacing:-.035em}
+.paper-authors,.paper-roles{display:flex;justify-content:center;gap:3px .85em;flex-wrap:wrap}
+.paper-authors{margin:clamp(17px,2.2vw,32px) auto 0;font-size:clamp(15px,1.45vw,22px);font-weight:560;line-height:1.5}
+.paper-authors span,.paper-roles span{white-space:nowrap}.paper-authors sup{margin-left:2px}
+.paper-roles{margin:8px auto 0;font-size:clamp(11px,1vw,15px);color:#f3eee5}
+.paper-affiliation{margin:clamp(18px,2vw,30px) auto 0;font-size:clamp(18px,1.75vw,28px);font-weight:580}.paper-affiliation span{display:block;font-size:.76em;font-weight:450;margin-top:3px}
+.lrc-buttons{gap:9px;margin-top:clamp(20px,2.8vw,40px)}.lrc-buttons a{overflow:hidden;display:inline-flex;align-items:stretch;padding:0;border-radius:7px;border:1px solid #ffffff65;background:#292929b8;line-height:1;color:#fff}.lrc-buttons a>span:last-child{display:grid;place-items:center;padding:0 .9em}.res-icon{display:grid;place-items:center;background:#fff3;padding:.65em}.res-icon svg{width:1.12em;height:1.12em}.lrc-buttons a:hover{color:#20241f;background:#fff4e6}
+.cover .lead h2.demo-title{font:500 clamp(45px,5.6vw,90px)/.99 var(--serif);letter-spacing:-.065em;margin:16px 0}
+.cover .demo-title i{font-weight:400}.rc-compare .rc-cardhead strong{overflow-wrap:anywhere}
+@media(max-width:690px){.lrc-intro{min-height:max(100svh,568px);padding:66px 0 90px}.lrc-body{width:100%}.paper-authors{max-width:30em}.lrc-buttons{gap:6px}.lrc-buttons a{font-size:12px}.res-icon{padding:.62em .45em}.lrc-buttons a>span:last-child{padding:0 .62em}.lrc-bottom{bottom:52px}.frame .inset span{font-size:8px}.viewfoot{flex-wrap:wrap}.selectors{row-gap:7px}}
+@media(max-width:650px){.lrc-intro{grid-template-columns:minmax(0,1fr)}.paper-name{font-size:clamp(36px,11vw,69px);white-space:nowrap}.lrc-buttons{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center}.lrc-buttons a>span:last-child{flex:1}.paper-authors{max-width:34em}}
+</style><style>
+.rv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rv-key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: clamp(12px,1.3vw,15px); font-weight: 630; }
+.rv-key strong { color: var(--accent); }
+.rv-key-separator { color: #77786d; font-weight: 400; }
+.rv-arrows { display: flex; flex-shrink: 0; gap: 6px; }
+.rv-arrows button { display: grid; place-items: center; width: 38px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: transparent; font-size: 19px; line-height: 1; }
+.rv-arrows button:hover:not(:disabled) { background: #eae7dc; }
+.rv-arrows button:disabled { opacity: .35; cursor: default; }
+.rv-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: clamp(8px,1.2vw,15px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #aca89b #f1efe7;
+}
+.rv-track:focus-visible { outline: 2px solid #4a98ce; outline-offset: 3px; }
+.rv-card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #20241e;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.rv-card::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; transform: translateX(-50%); background: #e9e6db9e; pointer-events: none; }
+.rv-pair { display: block; width: 100%; height: auto; aspect-ratio: 16 / 5; }
+@media(max-width: 690px) {
+  .rv-header { margin-bottom: 9px; }
+  .rv-card { border-radius: 5px; }
+}
+.dataset-figure{margin:var(--content-gap) 0 0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff;padding:clamp(6px,1.25vw,18px)}
+.dataset-figure img{display:block;width:100%;height:auto}
+.benchmark-panel{margin-top:var(--content-gap);border:1px solid var(--line);border-radius:7px;background:#fcfbf7;overflow:hidden}
+.benchmark-panel + .benchmark-panel{margin-top:22px}
+.benchmark-scroll{max-width:100%;overflow-x:auto;scrollbar-color:#aca89b #f1efe7}
+.benchmark-scroll:focus-visible{outline-offset:-3px}
+.benchmark-table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.benchmark-caption{padding:12px 14px;text-align:left;font-size:14px;line-height:1.4;font-weight:650;background:#eeece3}
+.benchmark-table th,.benchmark-table td{padding:9px 8px;text-align:center;border-block-end:1px solid #e4e2d8}
+.benchmark-table thead th{background:#f4f2e9;font-size:12px;line-height:1.3;vertical-align:bottom}
+.benchmark-table thead th:not(:first-child){white-space:nowrap}
+.benchmark-table :is(thead th:first-child,th[scope="row"]){text-align:left;min-width:152px;padding-left:14px;position:sticky;left:0;z-index:1;border-inline-end:1px solid #e4e2d8}
+.benchmark-table th[scope="row"]{font-weight:500;white-space:nowrap;background:#fcfbf7}
+.benchmark-table .benchmark-group th{padding:6px 14px;text-align:left;background:#f4f2e9;color:var(--muted);font-size:12px}
+.benchmark-group-label{display:inline-block;position:sticky;left:14px}
+.benchmark-table :is(th,td):last-child{border-inline-start:1px solid #e4e2d8}
+.benchmark-table .benchmark-group th:last-child{border-inline-start:0}
+.benchmark-table tbody:last-child tr:last-child>*{border-block-end:0}
+.benchmark-table tr.ours>*{background:#f8eee6}
+.benchmark-table tr.ours th{background:#f8eee6;color:var(--accent);font-weight:650}
+.benchmark-table td strong{font-weight:750}
+.benchmark-table td u{text-underline-offset:2px}
+.benchmark-note{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.benchmark-mobile-note{display:none}
+@media(max-width:1080px){.benchmark-mobile-note{display:block;margin-bottom:-12px}}
+@media(max-width:690px){.benchmark-table :is(thead th:first-child,th[scope="row"]){min-width:132px;padding-left:10px;font-size:12px}}
+@media(max-width:600px){.case-media{grid-template-columns:.85fr 1fr 1fr}.case-screen .pending{font-size:9px}.case-screen{border-radius:2px}.demo-case{padding:15px 0 22px}.case-transport{gap:7px}.case-transport button{min-width:70px}.case-media figcaption{font-size:10px}.case-transport output{font-size:10px}}
+
+@media(max-width:960px){
+  html{scroll-padding-top:112px}
+  .top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(52px,auto) 44px;gap:0;background:var(--paper)}
+  .top .brand{grid-area:1 / 1;min-width:0}
+  .top .pdf{grid-area:1 / 2;white-space:nowrap}
+  .top nav{grid-area:2 / 1 / 3 / -1;margin-left:0;gap:4px;border-top:1px solid var(--line);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .top nav a{flex:1 0 auto;justify-content:center;min-height:0;padding:0 3px;font-size:12px}
+  .top nav a:focus-visible{outline-offset:-3px}
+}
+.citation-panel{position:relative;border:1px solid var(--line);border-radius:8px;background:#fcfbf7}
+.citation-panel pre{margin:0;padding:0 clamp(12px,1.7vw,24px) 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);color:var(--ink)}
+.citation-panel code{font:inherit}
+.citation-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:45px;padding:5px 9px}
+.citation-status{color:var(--muted);font-size:12px}
+.citation-copy{border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600}
+.citation-copy:hover{border-color:var(--accent)}
+</style><style>
+.lrc-scroll-hint,.lrc-title-mask{display:none}
+.lrc-js .lrc-scroll::after{
+  display:block;
+  height:300vh;
+  height:300svh;
+  content:"";
+}
+.lrc-js .lrc-scroll .lrc-intro{position:sticky;top:0}
+.lrc-js .lrc-intro:not(.has-title) .lrc-body{visibility:hidden}
+.lrc-js .lrc-body .paper-name{opacity:var(--intro-title,0)}
+.lrc-js .lrc-title-mask{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#000;
+  color:#fff;
+  mix-blend-mode:multiply;
+  opacity:var(--title-mask-opacity,0);
+  pointer-events:none;
+}
+.lrc-js .lrc-title-mask .paper-name{
+  flex:none;
+  position:relative;
+  margin:0;
+  white-space:nowrap;
+  transform-origin:center;
+  transform:translateY(var(--title-mask-y,0px)) scale(var(--title-mask-scale,1));
+}
+@media(max-width:690px){
+  .lrc-js .lrc-scroll::after{height:220vh;height:220svh}
+}
+.lrc-js .lrc-intro :is(.paper-subtitle,.paper-authors,.paper-roles,.paper-affiliation,.lrc-buttons,.lrc-bottom){
+  opacity:var(--intro-details,0);
+  transform:translateY(var(--intro-details-y,15px));
+}
+.lrc-js .lrc-intro.is-wall .lrc-shade{opacity:var(--intro-shade,.28);transition:none}
+.lrc-js .lrc-intro.wall-ready:not(.has-scrolled) .lrc-scroll-hint{
+  display:inline-flex;
+  position:absolute;
+  z-index:1;
+  align-items:center;
+  gap:9px;
+  left:50%;
+  bottom:clamp(52px,8vh,80px);
+  transform:translateX(-50%);
+  padding:8px 13px;
+  border:1px solid #fff6e58c;
+  border-radius:40px;
+  background:#1c1c1bbd;
+  color:#fff6e8;
+  font:500 12px/1.3 "Helvetica Neue",Arial,sans-serif;
+  white-space:nowrap;
+}
+.lrc-scroll-hint:hover{background:#fff6e8!important;color:#282924!important}
+@media(prefers-reduced-motion:reduce){
+  .lrc-js .lrc-scroll::after{height:100vh;height:100svh}
+  .lrc-js .lrc-title-mask{display:none}
+}
+</style>
+<script>
+document.documentElement.classList.add("lrc-js");
+history.scrollRestoration = "manual";
+const introEntryHash = location.hash;
+if (!introEntryHash || introEntryHash === "#intro") {
+  window.scrollTo({top:0,behavior:"instant"});
+} else {
+  document.addEventListener("DOMContentLoaded", () => {
+    if (location.hash !== introEntryHash) return;
+    document.getElementById(introEntryHash.slice(1))?.scrollIntoView({behavior:"instant"});
+  }, {once:true});
+}
+</script>
+</head><body><div class="lrc-scroll" id="intro">
+<section class="lrc-intro" aria-label="Loxi-Edit project introduction">
+  <img class="lrc-wall" src="assets/intro-preview/loxi-wall.jpg" alt="" fetchpriority="high">
+  <video class="lrc-decoder" src="assets/intro-preview/loxi-wall.mp4" poster="assets/intro-preview/loxi-wall.jpg" preload="auto" playsinline muted loop aria-hidden="true"></video>
+  <canvas class="lrc-canvas" aria-hidden="true"></canvas>
+  <video class="lrc-opening" src="assets/intro-preview/loxi-opening.mp4" poster="assets/intro-preview/loxi-opening.jpg" preload="auto" playsinline muted aria-hidden="true"></video>
+  <div class="lrc-shade"></div>
+  <div class="lrc-title-mask" aria-hidden="true">
+    <span class="paper-name">Loxi-Edit</span>
+  </div>
+  <a class="lrc-skip" href="#overview">Skip to demo ↓</a>
+  <button type="button" class="lrc-scroll-hint">Scroll to reveal <span aria-hidden="true">↓</span></button>
+  <div class="lrc-body"><h1 class="paper-title"><span class="paper-name">Loxi-Edit<span class="sr-punctuation">: </span></span><span class="paper-subtitle">Real-Time Reference-Guided Character Replacement for Live Video Streams</span></h1>
+    <p class="paper-authors"><span>Dingcheng Zhen<sup>*</sup></span><span>Qian Qiao<sup>*</sup></span><span>Bo Hu<sup>*</sup></span><span>Tan Yu<sup>*</sup></span><span>Xinsheng Wang<sup>†</sup></span></p>
+    <p class="paper-roles"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></p>
+    <p class="paper-affiliation">Loxinity<span>China</span></p>
+    <div class="lrc-buttons" aria-label="Project resources"><a href="技术报告.pdf" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>Technical Report</span></a><a href="https://github.com/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span>Code</span></a><a href="https://huggingface.co/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9"/></svg></span><span>Model</span></a><a href="#overview"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="m10 8 5 3.5-5 3.5z M8 22h8"/></svg></span><span>Demo</span></a></div>
+  </div>
+  <div class="lrc-controls"><button type="button" data-intro-pause>Pause background</button><button type="button" data-intro-replay>Replay intro</button></div>
+</section>
+</div>
+<header class="top wrap"><a class="brand" href="#intro"><i class="mark" aria-hidden="true"></i>Loxi-Edit</a><nav aria-label="Page sections"><a href="#overview">Demo</a><a href="#method">Method</a><a href="#dataset">Dataset</a><a href="#comparisons">Comparisons</a><a href="#results">Benchmark</a><a href="#citation">Citation</a></nav><a class="pdf" href="技术报告.pdf" target="_blank" rel="noopener">Paper PDF ↗</a></header>
+<main><section id="overview" class="section wrap rv-showcase" aria-label="Video examples">
+  <div class="rv-header">
+    <p class="rv-key">Source Video <span class="rv-key-separator" aria-hidden="true">→</span> <strong>Edited Video</strong></p>
+    <div class="rv-arrows" hidden>
+      <button type="button" data-rv-step="-1" aria-controls="demo-cases" aria-label="Previous example" disabled>←</button>
+      <button type="button" data-rv-step="1" aria-controls="demo-cases" aria-label="Next example">→</button>
+    </div>
+  </div>
+  <div id="demo-cases" class="rv-track" role="region" aria-label="Swipe or use arrow keys to browse video examples" tabindex="0">
+    <figure class="rv-card" aria-label="Example 1 of 4">
+      <video class="rv-pair" src="assets/cases/case-01/pair.mp4" poster="assets/cases/case-01/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right"></video>
+    </figure>
+    <figure class="rv-card" aria-label="Example 2 of 4">
+      <video class="rv-pair" src="assets/cases/case-02/pair.mp4" poster="assets/cases/case-02/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right"></video>
+    </figure>
+    <figure class="rv-card" aria-label="Example 3 of 4">
+      <video class="rv-pair" poster="assets/cases/case-01/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right">
+        <source src="assets/cases/case-03/pair.mp4" type="video/mp4">
+        <source src="assets/cases/case-01/pair.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <figure class="rv-card" aria-label="Example 4 of 4">
+      <video class="rv-pair" poster="assets/cases/case-02/pair.jpg" width="1280" height="400" preload="none" muted loop playsinline aria-label="Source video on the left and edited video on the right">
+        <source src="assets/cases/case-04/pair.mp4" type="video/mp4">
+        <source src="assets/cases/case-02/pair.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+<section id="method" class="section wrap" aria-labelledby="method-title">
+  <style>
+    #method .method-figure { margin: 14px 0 0; }
+    #method .method-plate {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: clamp(8px, 1.45vw, 22px);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      cursor: zoom-in;
+      transition: border-color 150ms ease;
+    }
+    #method .method-plate:hover { border-color: var(--accent); }
+    #method .method-plate img { display: block; width: 100%; height: auto; }
+    #method .method-enlarge {
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--paper);
+      font-size: 17px;
+      line-height: 1;
+    }
+    #method .method-figure figcaption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    #method .method-part { margin-top: var(--content-gap); }
+    #method .method-part + .method-part {
+      margin-top: clamp(18px, 2.2vw, 28px);
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    #method .method-part h3 {
+      margin: 0;
+      font-size: clamp(19px, 2.1vw, 28px);
+      line-height: 1.3;
+      font-weight: 620;
+    }
+    #method .method-viewer {
+      width: min(96vw, 1620px);
+      max-width: 96vw;
+      max-height: 92vh;
+      max-height: 92dvh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    #method .method-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    #method .method-viewer::backdrop { background: #171b17b5; }
+    #method .method-viewer-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+      padding: 9px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    #method .method-viewer-tools button {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    #method .method-viewer-tools button:hover { border-color: var(--accent); }
+    #method .method-viewer-image { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(6px, 1vw, 16px); }
+    #method .method-viewer-image img { display: block; margin-inline: auto; width: 100%; height: auto; object-fit: contain; }
+    #method .method-viewer-image.is-zoomed img { width: auto; max-width: none; }
+    @media(max-width: 640px) {
+      #method .method-figure figcaption { font-size: 13px; }
+      #method .method-enlarge { right: 5px; bottom: 5px; width: 24px; height: 24px; }
+    }
+    @media print { #method .method-enlarge, #method .method-viewer { display: none; } }
+  </style>
+  <h2 id="method-title">Method</h2>
+  <section class="method-part" aria-labelledby="method-overview-title">
+    <h3 id="method-overview-title">Overview</h3>
+    <figure class="method-figure">
+      <button class="method-plate" type="button" aria-label="Enlarge the model architecture" aria-haspopup="dialog">
+        <img src="assets/images/pipeline.webp" width="2250" height="1266" loading="lazy" alt="Two diffusion experts on the left, the dual-stream attention mask at upper right, and stage-local cache dependencies at lower right.">
+        <span class="method-enlarge" aria-hidden="true">⤢</span>
+      </button>
+      <figcaption>Two diffusion experts split the four denoising steps. The attention mask on the upper right shows how each target frame reads the matching driving frame, the reference image, and its target history.</figcaption>
+    </figure>
+  </section>
+  <section class="method-part" aria-labelledby="method-ctft-title">
+    <h3 id="method-ctft-title">Cross-Timestep Fine-Tuning</h3>
+    <figure class="method-figure">
+      <button class="method-plate" type="button" aria-label="Enlarge the training attention mask" aria-haspopup="dialog">
+        <img src="assets/images/ctft.webp" width="2250" height="1060" loading="lazy" alt="Two copies of the target sequence at different noise levels above a color-coded training attention mask.">
+        <span class="method-enlarge" aria-hidden="true">⤢</span>
+      </button>
+      <figcaption>The model learns to read cleaner history by training on two copies of the same target sequence at different noise levels. Colored cells show which frames each query can read. Each copy uses its own first frame as an attention sink.</figcaption>
+    </figure>
+  </section>
+  <section class="method-part" aria-labelledby="method-inference-title">
+    <h3 id="method-inference-title">Streaming Inference</h3>
+    <figure class="method-figure">
+      <button class="method-plate" type="button" aria-label="Enlarge the four-GPU pipeline timeline" aria-haspopup="dialog">
+        <img src="assets/images/timeline.webp" width="2250" height="1087" loading="lazy" alt="Four-GPU streaming timeline with overlapping VAE encoding, high- and low-noise denoising, and VAE decoding.">
+        <span class="method-enlarge" aria-hidden="true">⤢</span>
+      </button>
+      <figcaption>The 1.3B model runs on four NVIDIA RTX PRO 6000 Blackwell GPUs, with one for VAE encoding, two that split the four denoising steps, and one for VAE decoding. Overlapping chunks sustain <strong>41 FPS</strong> at 480 × 832. At 24 fps input, mean steady-state latency is <strong>397 ms</strong>, including 125 ms of input buffering.</figcaption>
+    </figure>
+  </section>
+  <dialog class="method-viewer" aria-label="Enlarged method diagram">
+    <div class="method-viewer-tools">
+      <button class="method-zoom" type="button" aria-pressed="false">Zoom in</button>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="method-viewer-image" tabindex="0"><img alt=""></div>
+  </dialog>
+  <script>
+    (() => {
+      const method = document.getElementById('method');
+      const dialog = method.querySelector('.method-viewer');
+      const viewport = dialog.querySelector('.method-viewer-image');
+      const enlarged = viewport.querySelector('img');
+      const zoom = dialog.querySelector('.method-zoom');
+      function setZoom(enabled) {
+        viewport.classList.toggle('is-zoomed', enabled);
+        zoom.setAttribute('aria-pressed', String(enabled));
+        zoom.textContent = enabled ? 'Fit to width' : 'Zoom in';
+        viewport.scrollTo(0, 0);
+      }
+      for (const button of method.querySelectorAll('.method-plate')) {
+        button.addEventListener('click', () => {
+          const image = button.querySelector('img');
+          enlarged.src = image.src;
+          enlarged.alt = image.alt;
+          dialog.showModal();
+          setZoom(false);
+        });
+      }
+      zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') === 'false'));
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    })();
+  </script>
+</section>
+<section id="dataset" class="section wrap" aria-labelledby="dataset-title">
+  <h2 id="dataset-title">Dataset Construction</h2>
+  <p class="intro">We screen source performances and character references, then animate two reference characters from the same driving video. A vision-language model checks motion, identity, appearance, and scene consistency. Accepted pairs yield training triplets, and the refined 14B model generates targets for the 1.3B streaming model.</p>
+  <figure class="dataset-figure">
+    <img src="assets/images/data-pipeline.webp" width="2250" height="1125" loading="lazy" alt="Progressive synthetic data pipeline. Source and reference screening feed symmetric video-pair construction, quality filtering, and iterative training.">
+  </figure>
+</section>
+<section id="comparisons" class="section wrap rc-compare" aria-labelledby="rc-heading">
+  <style>
+    .rc-compare .rc-scroll{overflow-x:auto;scrollbar-color:#aca89b #f1efe7}
+    .rc-compare .rc-scroll-hint{display:none;margin:0 0 10px;color:var(--muted);font-size:12px}
+    .rc-compare .rc-board{display:grid;gap:clamp(6px,.8vw,10px)}
+    .rc-compare .rc-labels,.rc-compare .rc-hit-areas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+    .rc-compare .rc-labels{border-bottom:1px solid var(--line);padding:0 0 7px;color:var(--muted);font-size:clamp(11px,1.04vw,14px);font-weight:630;text-align:center;line-height:1.25}
+    .rc-compare .rc-labels span:last-child{color:var(--accent)}
+    .rc-compare .rc-strip{position:relative;aspect-ratio:2880/270;overflow:hidden;border-radius:5px;background:#191918}
+    /* The first 46 pixels of each montage contain the old repeated labels. */
+    .rc-compare .rc-video{display:block;position:absolute;bottom:0;left:0;width:100%;height:auto}
+    .rc-compare .rc-hit-areas{position:absolute;inset:0;pointer-events:none}
+    .rc-compare .rc-expand{position:relative;pointer-events:auto;border-left:1px solid #fff2;cursor:zoom-in}
+    .rc-compare .rc-expand:first-child{grid-column:2}
+    .rc-compare .rc-expand:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+    .rc-compare .rc-expand span{position:absolute;bottom:5px;right:5px;display:grid;place-items:center;width:23px;height:23px;border:1px solid #fff5;border-radius:4px;background:#171916a8;color:#fff;font:16px/1 system-ui}
+    .rc-compare .rc-expand:is(:hover,:focus-visible) span{background:#171916;border-color:#fffe}
+    .rc-compare .rc-notice{margin-top:6px;font-size:13px;color:var(--muted)}
+    #comparison-viewer{width:min(1040px,calc(100% - 28px));max-width:none;max-height:calc(100% - 28px);padding:0;overflow:auto;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+    #comparison-viewer::backdrop{background:#111410b5}
+    #comparison-viewer .rc-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px 7px 15px}
+    #comparison-viewer h3{font-size:15px;font-weight:650}
+    #comparison-viewer button{min-height:36px;padding:5px 11px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+    #comparison-viewer button:hover{border-color:var(--accent)}
+    #comparison-viewer video{display:block;width:100%;max-height:calc(100vh - 94px);max-height:calc(100dvh - 94px);object-fit:contain;background:#151613}
+    #comparison-viewer .rc-notice{padding:0 15px 10px}
+    @media(max-width:690px){
+      .rc-compare .rc-board{min-width:960px}
+      .rc-compare .rc-scroll-hint{display:block}
+    }
+  </style>
+  <h2 id="rc-heading">Comparison with Other Methods</h2>
+  <p class="rc-scroll-hint">Swipe to see all methods.</p>
+  <div class="rc-scroll" role="region" aria-label="Horizontal method comparison" tabindex="0">
+    <div class="rc-board">
+      <div class="rc-labels">
+        <span>Reference</span>
+        <span>Source Video</span>
+        <span>JoyAI-Video-Edit</span>
+        <span>XMax-X2.0</span>
+        <span>Vidu S2 Editing</span>
+        <span>Loxi-Edit</span>
+      </div>
+      <article class="rc-player" aria-label="Long-video case 004">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/long-004/comparison.mp4" poster="assets/videos/long-004/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/long-004/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-004/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-004/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-004/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-004/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Long-video case 029">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/long-029/comparison.mp4" poster="assets/videos/long-029/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/long-029/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-029/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-029/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-029/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-029/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Long-video case 088">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/long-088/comparison.mp4" poster="assets/videos/long-088/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/long-088/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-088/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-088/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-088/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/long-088/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Short-video case 025">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/short-025/comparison.mp4" poster="assets/videos/short-025/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/short-025/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-025/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-025/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-025/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-025/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Short-video case 029">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/short-029/comparison.mp4" poster="assets/videos/short-029/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/short-029/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-029/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-029/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-029/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-029/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Short-video case 093">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/short-093/comparison.mp4" poster="assets/videos/short-093/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/short-093/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-093/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-093/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-093/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-093/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+      <article class="rc-player" aria-label="Short-video case 094">
+        <div class="rc-strip">
+          <video class="rc-video" src="assets/videos/short-094/comparison.mp4" poster="assets/videos/short-094/comparison.jpg"
+            width="2880" height="316" preload="none" muted loop playsinline aria-label="Synchronized preview"></video>
+          <div class="rc-hit-areas">
+            <a class="rc-expand" href="assets/videos/short-094/source.mp4" data-label="Source Video" aria-label="Enlarge Source Video" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-094/joyai.mp4" data-label="JoyAI-Video-Edit" aria-label="Enlarge JoyAI-Video-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-094/xmax.mp4" data-label="XMax-X2.0" aria-label="Enlarge XMax-X2.0" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-094/vidu.mp4" data-label="Vidu S2 Editing" aria-label="Enlarge Vidu S2 Editing" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+            <a class="rc-expand" href="assets/videos/short-094/loxi1110.mp4" data-label="Loxi-Edit" data-rate="1.0416666666666667" aria-label="Enlarge Loxi-Edit" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></a>
+          </div>
+        </div>
+        <p class="rc-notice" role="status" hidden>The comparison video could not be opened.</p>
+      </article>
+    </div>
+  </div>
+  <noscript><p>Open a video directly from its panel.</p></noscript>
+  <dialog id="comparison-viewer" aria-labelledby="comparison-viewer-title">
+    <div class="rc-viewer-bar">
+      <h3 id="comparison-viewer-title"></h3>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <video controls playsinline muted preload="none"></video>
+    <p class="rc-notice" role="status" hidden>The original video could not be opened.</p>
+  </dialog>
+  <script>
+    (() => {
+      const section = document.getElementById('comparisons');
+      const dialog = section.querySelector('#comparison-viewer');
+      const original = dialog.querySelector('video');
+      const title = dialog.querySelector('h3');
+      const notice = dialog.querySelector('.rc-notice');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const previews = section.querySelectorAll('.rc-video');
+      const visible = new Set();
+      let startTime = 0;
+
+      function syncPlayback() {
+        const canPlay = !dialog.open && !document.hidden && !motion.matches;
+        for (const video of previews) {
+          if (canPlay && visible.has(video) && !video.error) {
+            if (video.paused) video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= .12) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        syncPlayback();
+      }, {threshold: .12});
+      for (const video of previews) {
+        observer.observe(video);
+        video.addEventListener('error', () => {
+          video.closest('.rc-player').querySelector('.rc-notice').hidden = false;
+        });
+      }
+      document.addEventListener('visibilitychange', syncPlayback);
+      motion.addEventListener('change', syncPlayback);
+
+      section.addEventListener('click', event => {
+        const link = event.target.closest('.rc-expand');
+        if (!link || !dialog.showModal || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        const preview = link.closest('.rc-player').querySelector('.rc-video');
+        const rate = Number(link.dataset.rate || 1);
+        startTime = preview.currentTime * rate;
+        title.textContent = link.dataset.label;
+        notice.hidden = true;
+        original.muted = true;
+        original.defaultPlaybackRate = rate;
+        original.src = link.href;
+        dialog.showModal();
+        syncPlayback();
+        original.play().catch(() => {});
+      });
+      original.addEventListener('loadedmetadata', () => {
+        if (dialog.open && Number.isFinite(original.duration)) {
+          original.currentTime = Math.min(startTime, Math.max(0, original.duration - .1));
+          original.playbackRate = original.defaultPlaybackRate;
+        }
+      });
+      original.addEventListener('error', () => {
+        if (dialog.open) notice.hidden = false;
+      });
+      dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        original.pause();
+        original.removeAttribute('src');
+        original.load();
+        syncPlayback();
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    })();
+  </script>
+</section>
+<section class="section wrap" id="results" aria-labelledby="benchmark-title">
+  <h2 id="benchmark-title">Benchmark</h2>
+  <p class="intro">The short- and long-video benchmarks each contain 100 pairs of a source video and a character reference. Short clips come mainly from CoinVE-Bench, TalkVid, and FiVE-Bench. Long clips come mainly from LongV2VBench, TalkVid, and a long-dance collection. Both sets cover five replacement types, three motion levels, and four framings from close-up to full body.</p>
+  <p class="benchmark-note benchmark-mobile-note">Scroll horizontally to see all metrics.</p>
+<div class="benchmark-panel">
+  <h3 class="benchmark-caption" id="benchmark-caption-6">Short-video benchmark · 100 cases</h3>
+  <div class="benchmark-scroll" role="region" aria-labelledby="benchmark-caption-6" tabindex="0">
+    <table class="benchmark-table" aria-labelledby="benchmark-caption-6">
+    <thead><tr><th scope="col">Method</th><th scope="col">Sync-C&nbsp;↑</th><th scope="col">Sync-D&nbsp;↓</th><th scope="col">Reference fidelity&nbsp;↑</th><th scope="col">Replacement completeness&nbsp;↑</th><th scope="col">Motion fidelity&nbsp;↑</th><th scope="col">Scene preservation&nbsp;↑</th><th scope="col">Temporal stability&nbsp;↑</th><th scope="col">Visual quality&nbsp;↑</th><th scope="col">MLLM-Score&nbsp;↑</th></tr></thead>
+    <tbody>
+      <tr class="benchmark-group"><th scope="rowgroup" colspan="10"><span class="benchmark-group-label">Offline methods</span></th></tr>
+      <tr><th scope="row">Kiwi-Edit</th><td>0.940</td><td>12.616</td><td>1.960</td><td>2.970</td><td>4.690</td><td>2.880</td><td>3.000</td><td>3.120</td><td>3.103</td></tr>
+      <tr><th scope="row">Bernini-R-1.3B</th><td>0.773</td><td>13.243</td><td>3.060</td><td>4.310</td><td><u>4.990</u></td><td>3.650</td><td>3.690</td><td>3.870</td><td>3.928</td></tr>
+      <tr><th scope="row">VINO</th><td>0.888</td><td>12.810</td><td>3.310</td><td>4.460</td><td>4.910</td><td>2.070</td><td><strong>4.140</strong></td><td><u>3.990</u></td><td>3.813</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="benchmark-group"><th scope="rowgroup" colspan="10"><span class="benchmark-group-label">Streaming methods</span></th></tr>
+      <tr><th scope="row">JoyAI-Video-Edit</th><td><u>0.950</u></td><td>12.560</td><td>2.230</td><td>3.160</td><td><strong>5.000</strong></td><td><u>4.690</u></td><td>3.490</td><td>3.660</td><td>3.705</td></tr>
+      <tr><th scope="row">XMax-X2.0</th><td>0.920</td><td><u>12.458</u></td><td>3.530</td><td><u>4.920</u></td><td><strong>5.000</strong></td><td>4.580</td><td>3.830</td><td>3.940</td><td><u>4.300</u></td></tr>
+      <tr><th scope="row">Vidu S2 Editing</th><td>0.931</td><td>12.495</td><td><strong>3.707</strong></td><td>4.909</td><td><strong>5.000</strong></td><td>3.495</td><td><u>4.020</u></td><td><strong>4.061</strong></td><td>4.199</td></tr>
+      <tr class="ours"><th scope="row">Loxi-Edit</th><td><strong>1.008</strong></td><td><strong>12.149</strong></td><td><u>3.670</u></td><td><strong>4.930</strong></td><td><strong>5.000</strong></td><td><strong>4.840</strong></td><td>3.950</td><td><u>3.990</u></td><td><strong>4.397</strong></td></tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+<div class="benchmark-panel">
+  <h3 class="benchmark-caption" id="benchmark-caption-7">Long-video benchmark · 100 cases · streaming methods</h3>
+  <div class="benchmark-scroll" role="region" aria-labelledby="benchmark-caption-7" tabindex="0">
+    <table class="benchmark-table" aria-labelledby="benchmark-caption-7">
+    <thead><tr><th scope="col">Method</th><th scope="col">Sync-C&nbsp;↑</th><th scope="col">Sync-D&nbsp;↓</th><th scope="col">Reference fidelity&nbsp;↑</th><th scope="col">Replacement completeness&nbsp;↑</th><th scope="col">Motion fidelity&nbsp;↑</th><th scope="col">Scene preservation&nbsp;↑</th><th scope="col">Temporal stability&nbsp;↑</th><th scope="col">Visual quality&nbsp;↑</th><th scope="col">MLLM-Score&nbsp;↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">JoyAI-Video-Edit</th><td>0.632</td><td>13.480</td><td>1.960</td><td>2.770</td><td><strong>5.000</strong></td><td>3.990</td><td>3.250</td><td>3.500</td><td>3.412</td></tr>
+      <tr><th scope="row">XMax-X2.0</th><td><u>0.843</u></td><td><u>13.053</u></td><td>3.490</td><td><u>4.860</u></td><td><strong>5.000</strong></td><td><u>4.120</u></td><td>3.710</td><td>4.050</td><td><u>4.205</u></td></tr>
+      <tr><th scope="row">Vidu S2 Editing</th><td>0.451</td><td>13.618</td><td><strong>3.588</strong></td><td>4.825</td><td><strong>5.000</strong></td><td>3.526</td><td><u>3.804</u></td><td><u>4.072</u></td><td>4.136</td></tr>
+      <tr class="ours"><th scope="row">Loxi-Edit</th><td><strong>1.315</strong></td><td><strong>12.457</strong></td><td><u>3.570</u></td><td><strong>4.920</strong></td><td><strong>5.000</strong></td><td><strong>4.740</strong></td><td><strong>3.890</strong></td><td><strong>4.110</strong></td><td><strong>4.372</strong></td></tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+  <p class="benchmark-note">Sync-C and Sync-D use 20 talking-head clips per benchmark. MLLM-Score averages the six quality ratings. <strong>Bold</strong> marks the best score and <u>underlining</u> marks the second-best distinct score.</p>
+</section>
+<section id="citation" class="section wrap" aria-labelledby="citation-title">
+  <h2 id="citation-title">Citation</h2>
+  <div class="citation-panel">
+    <div class="citation-actions">
+      <span class="citation-status" role="status"></span>
+      <button class="citation-copy" type="button">Copy BibTeX</button>
+    </div>
+    <pre aria-label="BibTeX citation"><code>@misc{zhen2026loxiliverecast,
+  title  = {{Loxi-LiveRecast: Real-Time Reference-Guided Character Replacement for Live Video Streams}},
+  author = {Zhen, Dingcheng and Qiao, Qian and Hu, Bo and Yu, Tan and Wang, Xinsheng},
+  year   = {2026},
+  note   = {Technical report}
+}</code></pre>
+  </div>
+  <script>
+    (() => {
+      const citation = document.getElementById('citation');
+      const code = citation.querySelector('code');
+      const status = citation.querySelector('.citation-status');
+      citation.querySelector('.citation-copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = 'Copied';
+          return;
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          if (document.execCommand('copy')) {
+            selection.removeAllRanges();
+            status.textContent = 'Copied';
+          } else {
+            status.textContent = 'Citation selected for copying';
+          }
+        }
+      });
+    })();
+  </script>
+</section>
+</main><footer class="wrap report-end"><div><h3>Loxi-Edit</h3><p>Real-Time Reference-Guided Character Replacement for Live Video Streams</p></div><a class="pdf" href="技术报告.pdf" target="_blank">Read the full report ↗</a></footer><script>
+(() => {
+  const section = document.getElementById('overview');
+  const track = section.querySelector('.rv-track');
+  const cards = Array.from(track.querySelectorAll('.rv-card'));
+  const buttons = Array.from(section.querySelectorAll('[data-rv-step]'));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+
+  function activeIndex() {
+    return cards.reduce((best, card, index) => (
+      Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.scrollLeft) ? index : best
+    ), 0);
+  }
+
+  function updateButtons() {
+    const index = activeIndex();
+    buttons[0].disabled = index === 0;
+    buttons[1].disabled = index === cards.length - 1;
+  }
+
+  function move(step) {
+    const index = Math.max(0, Math.min(cards.length - 1, activeIndex() + step));
+    track.scrollTo({left: cards[index].offsetLeft, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => move(Number(button.dataset.rvStep)));
+  }
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  track.addEventListener('scroll', updateButtons, {passive: true});
+  section.querySelector('.rv-arrows').hidden = false;
+  updateButtons();
+
+  const previews = track.querySelectorAll('.rv-pair');
+  function syncPlayback() {
+    for (const video of previews) {
+      if (visible.has(video) && !document.hidden) {
+        if (video.paused) video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .5) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    syncPlayback();
+  }, {threshold: .5});
+
+  for (const video of previews) {
+    const replacement = video.querySelector('source');
+    if (replacement) {
+      video.addEventListener('loadedmetadata', () => {
+        if (video.currentSrc === replacement.src) video.removeAttribute('poster');
+      });
+    }
+    observer.observe(video);
+  }
+  document.addEventListener('visibilitychange', syncPlayback);
+})();
+</script>
+<script>
+(()=>{
+  const wrapper=document.querySelector('#intro');
+  const section=wrapper.querySelector('.lrc-intro');
+  const copy=section.querySelector('.lrc-body');
+  const hint=section.querySelector('.lrc-scroll-hint');
+  const wordmark=copy.querySelector('.paper-name');
+  const maskText=section.querySelector('.lrc-title-mask .paper-name');
+  const canMask=window.CSS?.supports('mix-blend-mode','multiply');
+  const source=section.querySelector('.lrc-opening'),wall=section.querySelector('.lrc-decoder');
+  const poster=section.querySelector('.lrc-wall'),canvas=section.querySelector('canvas'),ctx=canvas.getContext('2d');
+  const pause=section.querySelector('[data-intro-pause]'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let stage='source',onScreen=true,paused=reduce.matches,frame=0,timeout=0,last=-1,wallStarted=0,staticWall=false;
+  let revealFrame=0,shownProgress=0,previousRevealTime=null;
+  let scrollIntent=null,revealStart=null,touchY=null,lastOffset=0;
+  let maskStartScale=1,maskFinalY=0;
+  const copyEnd=.48;
+  const clamp=value=>Math.max(0,Math.min(1,value));
+  const ease=value=>1-(1-clamp(value))**3;
+  const travel=()=>Math.max(1,wrapper.offsetHeight-section.offsetHeight);
+  const distance=()=>Math.max(0,-wrapper.getBoundingClientRect().top);
+  const wallReady=()=>stage==='wall'&&(staticWall||performance.now()-wallStarted>=700);
+
+  function requestReveal(){
+    if(lastOffset>=travel()||revealStart!==null)return;
+    const now=performance.now();
+    if(!scrollIntent||now-scrollIntent.time>900){
+      // The compositor may have applied this wheel delta before dispatching the event.
+      scrollIntent={offset:Math.min(lastOffset,distance()),time:now};
+    }
+  }
+
+  function measureTitle(){
+    const titleBounds=wordmark.getBoundingClientRect();
+    const screenBounds=section.getBoundingClientRect();
+    const fontSize=parseFloat(getComputedStyle(maskText).fontSize);
+    maskStartScale=Math.max(32,Math.min(190,section.clientWidth/(fontSize*.105)*1.2));
+    maskFinalY=titleBounds.top+titleBounds.height*.5-(screenBounds.top+screenBounds.height*.5);
+  }
+
+  function revealCopy(now=performance.now()){
+    const ready=wallReady();
+    const pinnedDistance=travel();
+    let offset=distance();
+    if(offset<=1&&revealStart!==null){
+      revealStart=null;
+      scrollIntent=null;
+    }
+    // Accept early gestures while the opening video is still playing.
+    if(scrollIntent&&now-scrollIntent.time>900)scrollIntent=null;
+    if(scrollIntent&&offset>scrollIntent.offset+2){
+      revealStart=scrollIntent.offset;
+      scrollIntent=null;
+    }
+    const revealing=revealStart!==null;
+    const homeEntry=!location.hash||location.hash==='#intro';
+    // Keep the hero in view if a fast gesture outruns the reveal.
+    if(homeEntry&&revealing&&!reduce.matches&&shownProgress<copyEnd&&offset>=pinnedDistance){
+      const heldOffset=revealStart+(pinnedDistance-revealStart)*.85;
+      window.scrollTo({top:window.scrollY-offset+heldOffset,behavior:'instant'});
+      offset=distance();
+    }
+    lastOffset=offset;
+    const target=ready&&revealing
+      ? Math.min(copyEnd,clamp((offset-revealStart)/Math.max(1,pinnedDistance-revealStart)))
+      : 0;
+    if(!ready||!revealing||reduce.matches){
+      shownProgress=target;
+    }else{
+      const elapsed=previousRevealTime===null?16:Math.min(34,Math.max(0,now-previousRevealTime));
+      const step=elapsed/(target>=shownProgress?2000:1000);
+      shownProgress+=Math.sign(target-shownProgress)*Math.min(step,Math.abs(target-shownProgress));
+    }
+    const settling=Math.abs(target-shownProgress)>.0001;
+    const progress=settling?shownProgress:target;
+    shownProgress=progress;
+    previousRevealTime=settling?now:null;
+    if(settling)queueReveal();
+
+    const zoom=clamp((progress-.014)/.26);
+    const lift=ease((progress-.24)/.07);
+    const staticCopy=progress>.035?1:0;
+    const title=reduce.matches ? staticCopy : ease((progress-(canMask ? .31 : .06))/(canMask ? .12 : .28));
+    const details=reduce.matches ? staticCopy : ease((progress-.29)/(copyEnd-.29));
+    const maskOpacity=canMask&&!reduce.matches ? clamp(progress/.022)*(1-title) : 0;
+
+    section.classList.toggle('wall-ready',ready);
+    section.classList.toggle('has-scrolled',progress>.017);
+    section.classList.toggle('has-title',title>0);
+    copy.inert=details<.1;
+    const style=section.style;
+    style.setProperty('--title-mask-opacity',maskOpacity.toFixed(3));
+    style.setProperty('--title-mask-scale',(maskStartScale**(1-zoom)).toFixed(4));
+    style.setProperty('--title-mask-y',(maskFinalY*lift).toFixed(1)+'px');
+    style.setProperty('--intro-title',title.toFixed(3));
+    style.setProperty('--intro-details',details.toFixed(3));
+    style.setProperty('--intro-details-y',(18*(1-details)).toFixed(1)+'px');
+    style.setProperty('--intro-shade',(.28+.72*details).toFixed(3));
+  }
+  function queueReveal(){
+    if(revealFrame)return;
+    revealFrame=requestAnimationFrame(now=>{
+      revealFrame=0;
+      revealCopy(now);
+    });
+  }
+
+  // One decoder serves all twelve tiles. Re-crop each tile for the current viewport.
+  function paint(el){
+    const w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;
+    if(!ctx||!w||!h)return;
+    const cols=section.clientWidth<650?3:4,rows=12/cols,sw=w/4,sh=h/3;
+    const progress=staticWall?1:Math.min(1,(performance.now()-wallStarted)/780);
+    for(let i=0;i<12;i++){
+      const col=i%cols,row=Math.floor(i/cols);
+      const x=Math.round(col*canvas.width/cols),y=Math.round(row*canvas.height/rows);
+      const dw=Math.round((col+1)*canvas.width/cols)-x,dh=Math.round((row+1)*canvas.height/rows)-y;
+      const delay=(Math.abs(col-(cols-1)/2)+Math.abs(row-(rows-1)/2))*.065;
+      const reveal=Math.max(0,Math.min(1,(progress-delay)*1.5));
+      const scale=Math.max(dw/sw,dh/sh)*(1+.18*(1-reveal));
+      const cw=dw/scale,ch=dh/scale;
+      ctx.drawImage(el,(i%4)*sw+(sw-cw)/2,Math.floor(i/4)*sh+(sh-ch)*.36,cw,ch,x,y,dw,dh);
+    }
+  }
+  function redraw(){paint(wall.readyState>=2?wall:poster)}
+  function size(){const dpr=Math.min(window.devicePixelRatio||1,1.6);canvas.width=Math.round(section.clientWidth*dpr);canvas.height=Math.round(section.clientHeight*dpr);redraw()}
+  function play(v){v.muted=true;v.play().catch(()=>{});}
+  function tick(){if(stage!=='wall'||paused||!onScreen||document.hidden)return;
+    if(wall.currentTime!==last||performance.now()-wallStarted<850){redraw();last=wall.currentTime}
+    frame=requestAnimationFrame(tick);
+  }
+  function update(){
+    cancelAnimationFrame(frame);clearTimeout(timeout);
+    const running=onScreen&&!document.hidden&&!paused;
+    pause.textContent=paused?'Play background':'Pause background';
+    if(!running){source.pause();wall.pause();return}
+    if(stage==='source'){
+      wall.pause();play(source);
+      // Autoplay-blocked and failed decoders still reach the video wall.
+      timeout=setTimeout(finish,1800);
+    }else{source.pause();play(wall);tick()}
+  }
+  function finish(){
+    if(stage==='wall')return;
+    stage='wall';
+    if(wall.readyState>=1)wall.currentTime=source.currentTime;
+    wallStarted=performance.now();
+    staticWall=paused||reduce.matches;
+    section.classList.add('is-wall');
+    redraw();
+    revealCopy();
+    if(!staticWall)setTimeout(queueReveal,720);
+    update();
+  }
+  function begin(){
+    stage='source';
+    staticWall=false;
+    scrollIntent=null;
+    revealStart=null;
+    wallStarted=performance.now();
+    section.classList.remove('is-wall');
+    source.currentTime=0;
+    wall.currentTime=0;
+    revealCopy();
+    if(reduce.matches||source.error)finish();
+    else update();
+  }
+  source.addEventListener('timeupdate',()=>{if(stage==='source'&&source.currentTime>=1)finish()});
+  source.addEventListener('ended',finish);source.addEventListener('error',finish);
+  poster.addEventListener('load',redraw);wall.addEventListener('loadeddata',redraw);
+  pause.onclick=()=>{paused=!paused;if(paused&&stage==='source')finish();update()};
+  section.querySelector('[data-intro-replay]').onclick=()=>{
+    paused=reduce.matches;
+    window.scrollTo({top:window.scrollY+wrapper.getBoundingClientRect().top,behavior:'instant'});
+    begin();
+  };
+  hint.onclick=()=>{
+    requestReveal();
+    const offset=distance();
+    const remaining=Math.max(1,travel()-offset);
+    window.scrollTo({
+      top:window.scrollY+remaining*(reduce.matches ? .1 : .54),
+      behavior:reduce.matches?'instant':'smooth'
+    });
+  };
+  new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;update()}).observe(section);
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('resize',()=>{size();measureTitle();queueReveal()});
+  window.addEventListener('wheel',event=>{
+    if(event.isTrusted&&event.deltaY>0&&!event.ctrlKey)requestReveal();
+  },{passive:true});
+  window.addEventListener('touchstart',event=>{
+    touchY=event.touches.length===1?event.touches[0].clientY:null;
+  },{passive:true});
+  window.addEventListener('touchmove',event=>{
+    if(!event.isTrusted||touchY===null||event.touches.length!==1)return;
+    const y=event.touches[0].clientY;
+    if(y<touchY)requestReveal();
+    touchY=y;
+  },{passive:true});
+  window.addEventListener('keydown',event=>{
+    const control=event.target instanceof Element&&event.target.closest('a,button,input,select,textarea,[contenteditable]');
+    if(event.isTrusted&&!control&&!event.shiftKey&&['ArrowDown','PageDown',' '].includes(event.key))requestReveal();
+  });
+  window.addEventListener('scroll',queueReveal,{passive:true});
+  reduce.addEventListener('change',()=>{
+    paused=reduce.matches;
+    if(paused)finish();
+    measureTitle();
+    revealCopy();
+    update();
+  });
+  document.fonts.ready.then(()=>{measureTitle();queueReveal()});
+  size();measureTitle();begin();
+})();
+</script>
+</body></html>
