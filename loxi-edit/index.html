@@ -251,7 +251,7 @@ if (!introEntryHash || introEntryHash === "#intro") {
     <p class="paper-authors"><span>Dingcheng Zhen<sup>*</sup></span><span>Qian Qiao<sup>*</sup></span><span>Bo Hu<sup>*</sup></span><span>Tan Yu<sup>*</sup></span><span>Xinsheng Wang<sup>†</sup></span></p>
     <p class="paper-roles"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></p>
     <p class="paper-affiliation">Loxinity<span>China</span></p>
-    <div class="lrc-buttons" aria-label="Project resources"><a href="技术报告.pdf" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>Technical Report</span></a><a href="https://github.com/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span>Code</span></a><a href="https://huggingface.co/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9"/></svg></span><span>Model</span></a></div>
+    <div class="lrc-buttons" aria-label="Project resources"><a href="https://arxiv.org/abs/2612.12697" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>Technical Report</span></a><a href="https://github.com/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span>Code</span></a><a href="https://huggingface.co/Soul-AILab/Loxi-Edit" target="_blank" rel="noopener noreferrer"><span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9"/></svg></span><span>Model</span></a></div>
   </div>
   <div class="lrc-controls"><button type="button" data-intro-pause>Pause background</button><button type="button" data-intro-replay>Replay intro</button></div>
 </section>
@@ -272,22 +272,16 @@ if (!introEntryHash || introEntryHash === "#intro") {
         <button type="button" class="scene-arrow" data-step="-1" aria-controls="talking-cases" aria-label="Previous talking examples" hidden></button>
         <div id="talking-cases" class="scene-track" role="region" aria-labelledby="talking-title" tabindex="0">
           <figure class="scene-card">
-            <video src="assets/cases/talking/01.mp4" poster="assets/cases/talking/01.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+            <video src="assets/cases/talking/05.mp4" poster="assets/cases/talking/05.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
+          </figure>
+          <figure class="scene-card">
+            <video src="assets/cases/talking/06.mp4" poster="assets/cases/talking/06.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
           </figure>
           <figure class="scene-card">
             <video src="assets/cases/talking/02.mp4" poster="assets/cases/talking/02.jpg" width="1280" height="400" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
           </figure>
           <figure class="scene-card">
-            <video src="assets/cases/talking/03.mp4" poster="assets/cases/talking/03.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
-          </figure>
-          <figure class="scene-card">
             <video src="assets/cases/talking/04.mp4" poster="assets/cases/talking/04.jpg" width="1280" height="400" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
-          </figure>
-          <figure class="scene-card">
-            <video src="assets/cases/talking/05.mp4" poster="assets/cases/talking/05.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
-          </figure>
-          <figure class="scene-card">
-            <video src="assets/cases/talking/06.mp4" poster="assets/cases/talking/06.jpg" width="960" height="800" preload="none" controls loop playsinline aria-label="Source video left, edited video right"></video>
           </figure>
         </div>
         <button type="button" class="scene-arrow" data-step="1" aria-controls="talking-cases" aria-label="Next talking examples" hidden></button>
@@ -784,11 +778,14 @@ if (!introEntryHash || introEntryHash === "#intro") {
       <span class="citation-status" role="status"></span>
       <button class="citation-copy" type="button">Copy BibTeX</button>
     </div>
-    <pre aria-label="BibTeX citation"><code>@misc{zhen2026loxiliverecast,
-  title  = {{Loxi-LiveRecast: Real-Time Reference-Guided Character Replacement for Live Video Streams}},
-  author = {Zhen, Dingcheng and Qiao, Qian and Hu, Bo and Yu, Tan and Wang, Xinsheng},
-  year   = {2026},
-  note   = {Technical report}
+    <pre aria-label="BibTeX citation"><code>@misc{zhen2026loxieditrealtimereferenceguidedcharacter,
+  title = {Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams},
+  author = {Dingcheng Zhen and Qian Qiao and Bo Hu and Tan Yu and Xinsheng Wang},
+  year = {2026},
+  eprint = {2612.12697},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.12697}
 }</code></pre>
   </div>
   <script>
@@ -818,7 +815,7 @@ if (!introEntryHash || introEntryHash === "#intro") {
     })();
   </script>
 </section>
-</main><footer class="wrap report-end"><div><h3>Loxi-Edit</h3><p>Real-Time Reference-Guided Character Replacement for Live Video Streams</p></div><a class="pdf" href="技术报告.pdf" target="_blank">Read the full report ↗</a></footer><script>
+</main><footer class="wrap report-end"><div><h3>Loxi-Edit</h3><p>Real-Time Reference-Guided Character Replacement for Live Video Streams</p></div><a class="pdf" href="https://arxiv.org/abs/2612.12697" target="_blank">Read the full report ↗</a></footer><script>
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const previews = document.querySelectorAll('.scene-track video');
